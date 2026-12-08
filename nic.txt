@@ -1,35 +1,42 @@
 
 import java.util.*;
 
-public class KolejkaZgloszen {
-
-    static Deque<String> kolejka = new ArrayDeque<>();
-
-    public static void obsluzZgloszenie() {
-        String zgloszenie = kolejka.pollFirst();
-
-        if (zgloszenie != null) {
-            System.out.println("Zamknięto zgłoszenie: " + zgloszenie);
-        } else {
-            System.out.println("Brak zgłoszeń");
-        }
-    }
+public class FiltrowanieListy {
 
     public static void main(String[] args) {
 
-        kolejka.addLast("Naprawa komputera");
-        kolejka.addLast("Problem z drukarką");
-        kolejka.addLast("Brak internetu");
-        kolejka.addLast("Awaria monitora");
+        ArrayList<Double> ceny = new ArrayList<>();
 
-        kolejka.addFirst("PILNE: Awaria serwera");
+        ceny.add(5.0);
+        ceny.add(12.5);
+        ceny.add(20.0);
+        ceny.add(8.0);
+        ceny.add(35.5);
+        ceny.add(15.0);
 
-        System.out.println("Kolejka zgłoszeń:");
-        System.out.println(kolejka);
+        Iterator<Double> iterator = ceny.iterator();
 
-        obsluzZgloszenie();
+        while (iterator.hasNext()) {
+            if (iterator.next() < 10.0) {
+                iterator.remove();
+            }
+        }
 
-        System.out.println("Pozostałe zgłoszenia:");
-        System.out.println(kolejka);
+        double suma = 0;
+        double max = 0;
+
+        for (double cena : ceny) {
+            suma += cena;
+
+            if (cena > max) {
+                max = cena;
+            }
+        }
+
+        System.out.println("Ceny po usunięciu:");
+        System.out.println(ceny);
+
+        System.out.println("Suma cen: " + suma);
+        System.out.println("Najwyższa cena: " + max);
     }
 }
