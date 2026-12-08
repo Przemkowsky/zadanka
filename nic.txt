@@ -1,34 +1,48 @@
 
-
 import java.util.*;
 
-public class RejestrObecnosci {
+public class DziennikOcen {
 
-    public static boolean sprawdzObecnosc(Set<String> osoby, String osoba) {
-        return osoby.contains(osoba);
+    static Map<String, List<Integer>> oceny = new HashMap<>();
+
+    public static void dodajOcene(String przedmiot, int ocena) {
+        if (!oceny.containsKey(przedmiot)) {
+            oceny.put(przedmiot, new ArrayList<>());
+        }
+
+        oceny.get(przedmiot).add(ocena);
+    }
+
+    public static double srednia(String przedmiot) {
+        if (!oceny.containsKey(przedmiot) || oceny.get(przedmiot).isEmpty()) {
+            return 0;
+        }
+
+        int suma = 0;
+
+        for (int ocena : oceny.get(przedmiot)) {
+            suma += ocena;
+        }
+
+        return (double) suma / oceny.get(przedmiot).size();
     }
 
     public static void main(String[] args) {
 
-        List<String> lista = new ArrayList<>();
+        dodajOcene("Matematyka", 4);
+        dodajOcene("Matematyka", 5);
+        dodajOcene("Matematyka", 3);
 
-        lista.add("Jan Kowalski");
-        lista.add("Adam Nowak");
-        lista.add("Piotr Wiśniewski");
-        lista.add("Jan Kowalski");
-        lista.add("Anna Nowak");
+        dodajOcene("Polski", 5);
+        dodajOcene("Polski", 4);
+        dodajOcene("Polski", 3);
 
-        HashSet<String> hashSet = new HashSet<>(lista);
+        dodajOcene("Informatyka", 6);
+        dodajOcene("Informatyka", 5);
+        dodajOcene("Informatyka", 6);
 
-        TreeSet<String> treeSet = new TreeSet<>(hashSet);
-
-        System.out.println("Lista obecności:");
-
-        for (String osoba : treeSet) {
-            System.out.println(osoba);
-        }
-
-        System.out.println("Czy Jan Kowalski jest obecny? "
-                + sprawdzObecnosc(treeSet, "Jan Kowalski"));
+        System.out.println("Średnia z matematyki: " + srednia("Matematyka"));
+        System.out.println("Średnia z polskiego: " + srednia("Polski"));
+        System.out.println("Średnia z informatyki: " + srednia("Informatyka"));
     }
 }
