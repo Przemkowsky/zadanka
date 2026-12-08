@@ -1,48 +1,35 @@
 
 import java.util.*;
 
-public class DziennikOcen {
+public class KolejkaZgloszen {
 
-    static Map<String, List<Integer>> oceny = new HashMap<>();
+    static Deque<String> kolejka = new ArrayDeque<>();
 
-    public static void dodajOcene(String przedmiot, int ocena) {
-        if (!oceny.containsKey(przedmiot)) {
-            oceny.put(przedmiot, new ArrayList<>());
+    public static void obsluzZgloszenie() {
+        String zgloszenie = kolejka.pollFirst();
+
+        if (zgloszenie != null) {
+            System.out.println("Zamknięto zgłoszenie: " + zgloszenie);
+        } else {
+            System.out.println("Brak zgłoszeń");
         }
-
-        oceny.get(przedmiot).add(ocena);
-    }
-
-    public static double srednia(String przedmiot) {
-        if (!oceny.containsKey(przedmiot) || oceny.get(przedmiot).isEmpty()) {
-            return 0;
-        }
-
-        int suma = 0;
-
-        for (int ocena : oceny.get(przedmiot)) {
-            suma += ocena;
-        }
-
-        return (double) suma / oceny.get(przedmiot).size();
     }
 
     public static void main(String[] args) {
 
-        dodajOcene("Matematyka", 4);
-        dodajOcene("Matematyka", 5);
-        dodajOcene("Matematyka", 3);
+        kolejka.addLast("Naprawa komputera");
+        kolejka.addLast("Problem z drukarką");
+        kolejka.addLast("Brak internetu");
+        kolejka.addLast("Awaria monitora");
 
-        dodajOcene("Polski", 5);
-        dodajOcene("Polski", 4);
-        dodajOcene("Polski", 3);
+        kolejka.addFirst("PILNE: Awaria serwera");
 
-        dodajOcene("Informatyka", 6);
-        dodajOcene("Informatyka", 5);
-        dodajOcene("Informatyka", 6);
+        System.out.println("Kolejka zgłoszeń:");
+        System.out.println(kolejka);
 
-        System.out.println("Średnia z matematyki: " + srednia("Matematyka"));
-        System.out.println("Średnia z polskiego: " + srednia("Polski"));
-        System.out.println("Średnia z informatyki: " + srednia("Informatyka"));
+        obsluzZgloszenie();
+
+        System.out.println("Pozostałe zgłoszenia:");
+        System.out.println(kolejka);
     }
 }
