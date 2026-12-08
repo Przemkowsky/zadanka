@@ -1,42 +1,33 @@
 
 import java.util.*;
 
-public class FiltrowanieListy {
+public class LicznikSlow {
 
     public static void main(String[] args) {
 
-        ArrayList<Double> ceny = new ArrayList<>();
+        String[] slowa = {
+            "Java", "Python", "Java", "C++",
+            "Python", "Java", "HTML", "C++"
+        };
 
-        ceny.add(5.0);
-        ceny.add(12.5);
-        ceny.add(20.0);
-        ceny.add(8.0);
-        ceny.add(35.5);
-        ceny.add(15.0);
+        Map<String, Integer> licznik = new HashMap<>();
 
-        Iterator<Double> iterator = ceny.iterator();
+        for (String slowo : slowa) {
+            slowo = slowo.toLowerCase();
 
-        while (iterator.hasNext()) {
-            if (iterator.next() < 10.0) {
-                iterator.remove();
+            if (licznik.containsKey(slowo)) {
+                licznik.put(slowo, licznik.get(slowo) + 1);
+            } else {
+                licznik.put(slowo, 1);
             }
         }
 
-        double suma = 0;
-        double max = 0;
+        System.out.println("Powtarzające się słowa:");
 
-        for (double cena : ceny) {
-            suma += cena;
-
-            if (cena > max) {
-                max = cena;
+        for (String slowo : licznik.keySet()) {
+            if (licznik.get(slowo) > 1) {
+                System.out.println(slowo + " - " + licznik.get(slowo));
             }
         }
-
-        System.out.println("Ceny po usunięciu:");
-        System.out.println(ceny);
-
-        System.out.println("Suma cen: " + suma);
-        System.out.println("Najwyższa cena: " + max);
     }
 }
