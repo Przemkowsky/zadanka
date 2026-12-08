@@ -1,1 +1,34 @@
 
+
+import java.util.*;
+
+public class RejestrObecnosci {
+
+    public static boolean sprawdzObecnosc(Set<String> osoby, String osoba) {
+        return osoby.contains(osoba);
+    }
+
+    public static void main(String[] args) {
+
+        List<String> lista = new ArrayList<>();
+
+        lista.add("Jan Kowalski");
+        lista.add("Adam Nowak");
+        lista.add("Piotr Wiśniewski");
+        lista.add("Jan Kowalski");
+        lista.add("Anna Nowak");
+
+        HashSet<String> hashSet = new HashSet<>(lista);
+
+        TreeSet<String> treeSet = new TreeSet<>(hashSet);
+
+        System.out.println("Lista obecności:");
+
+        for (String osoba : treeSet) {
+            System.out.println(osoba);
+        }
+
+        System.out.println("Czy Jan Kowalski jest obecny? "
+                + sprawdzObecnosc(treeSet, "Jan Kowalski"));
+    }
+}
